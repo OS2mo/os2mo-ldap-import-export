@@ -247,14 +247,29 @@ get_engagement_type_uuid = partial(
 get_primary_type_uuid = partial(_get_facet_class_uuid, facet_user_key="primary_type")
 
 
+async def _get_org_unit_ancestor_names(
+    graphql_client: GraphQLClient, uuid: str | UUID
+) -> list[str]:
+    """Get the names of the org-unit and its ancestors, from the root down.
+
+    The org-unit's current validity is used. If it is not currently valid, the
+    validity with the latest end-date is used.
+    """
+    uuid = uuid if isinstance(uuid, UUID) else UUID(uuid)
+    result = await graphql_client.read_org_unit_ancestor_names(uuid)
+    validity = extract_current_or_latest_validity(one(result.objects).validities)
+    assert validity is not None
+    return [x.name for x in reversed(validity.ancestors)] + [validity.name]
+
+
 async def get_org_unit_path_string(
     graphql_client: GraphQLClient, org_unit_path_string_separator: str, uuid: str | UUID
 ) -> str:
-    uuid = uuid if isinstance(uuid, UUID) else UUID(uuid)
-    result = await graphql_client.read_org_unit_ancestor_names(uuid)
-    current = one(result.objects).current
-    assert current is not None
-    names = [x.name for x in reversed(current.ancestors)] + [current.name]
+    """Get the path of names from the root to the provided org-unit.
+
+    See `_get_org_unit_ancestor_names` for which validity is used.
+    """
+    names = await _get_org_unit_ancestor_names(graphql_client, uuid)
     assert org_unit_path_string_separator not in names
     return org_unit_path_string_separator.join(names)
 
@@ -297,11 +312,7 @@ async def get_org_unit_name_for_parent(
         The name of the ancestor at the n'th layer above the provided org-unit.
         If the layer provided is beyond the depth available None is returned.
     """
-    uuid = uuid if isinstance(uuid, UUID) else UUID(uuid)
-    result = await graphql_client.read_org_unit_ancestor_names(uuid)
-    current = one(result.objects).current
-    assert current is not None
-    names = [x.name for x in reversed(current.ancestors)] + [current.name]
+    names = await _get_org_unit_ancestor_names(graphql_client, uuid)
     with suppress(IndexError):
         return names[layer]
     return None
