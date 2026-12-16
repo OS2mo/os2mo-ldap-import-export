@@ -543,9 +543,14 @@ from .read_manager_person_uuid import ReadManagerPersonUuidManagersObjectsCurren
 from .read_org_unit_ancestor_names import ReadOrgUnitAncestorNames
 from .read_org_unit_ancestor_names import ReadOrgUnitAncestorNamesOrgUnits
 from .read_org_unit_ancestor_names import ReadOrgUnitAncestorNamesOrgUnitsObjects
-from .read_org_unit_ancestor_names import ReadOrgUnitAncestorNamesOrgUnitsObjectsCurrent
 from .read_org_unit_ancestor_names import (
-    ReadOrgUnitAncestorNamesOrgUnitsObjectsCurrentAncestors,
+    ReadOrgUnitAncestorNamesOrgUnitsObjectsValidities,
+)
+from .read_org_unit_ancestor_names import (
+    ReadOrgUnitAncestorNamesOrgUnitsObjectsValiditiesAncestors,
+)
+from .read_org_unit_ancestor_names import (
+    ReadOrgUnitAncestorNamesOrgUnitsObjectsValiditiesValidity,
 )
 from .read_org_unit_ancestors import ReadOrgUnitAncestors
 from .read_org_unit_ancestors import ReadOrgUnitAncestorsOrgUnits
@@ -1002,8 +1007,9 @@ __all__ = [
     "ReadOrgUnitAncestorNames",
     "ReadOrgUnitAncestorNamesOrgUnits",
     "ReadOrgUnitAncestorNamesOrgUnitsObjects",
-    "ReadOrgUnitAncestorNamesOrgUnitsObjectsCurrent",
-    "ReadOrgUnitAncestorNamesOrgUnitsObjectsCurrentAncestors",
+    "ReadOrgUnitAncestorNamesOrgUnitsObjectsValidities",
+    "ReadOrgUnitAncestorNamesOrgUnitsObjectsValiditiesAncestors",
+    "ReadOrgUnitAncestorNamesOrgUnitsObjectsValiditiesValidity",
     "ReadOrgUnitAncestors",
     "ReadOrgUnitAncestorsOrgUnits",
     "ReadOrgUnitAncestorsOrgUnitsObjects",

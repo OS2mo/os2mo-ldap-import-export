@@ -103,10 +103,16 @@ async def test_get_org_unit_name_for_parent(graphql_mock: GraphQLMocker) -> None
         "org_units": {
             "objects": [
                 {
-                    "current": {
-                        "name": "Teknik Nord",
-                        "ancestors": [{"name": name} for name in ancestors],
-                    }
+                    "validities": [
+                        {
+                            "validity": {
+                                "from": "1970-01-01T00:00:00+01:00",
+                                "to": None,
+                            },
+                            "name": "Teknik Nord",
+                            "ancestors": [{"name": name} for name in ancestors],
+                        }
+                    ]
                 }
             ]
         }

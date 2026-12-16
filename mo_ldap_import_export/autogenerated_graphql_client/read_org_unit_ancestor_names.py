@@ -1,4 +1,6 @@
-from typing import Optional
+from datetime import datetime
+
+from pydantic import Field
 
 from .base_model import BaseModel
 
@@ -12,20 +14,27 @@ class ReadOrgUnitAncestorNamesOrgUnits(BaseModel):
 
 
 class ReadOrgUnitAncestorNamesOrgUnitsObjects(BaseModel):
-    current: Optional["ReadOrgUnitAncestorNamesOrgUnitsObjectsCurrent"]
+    validities: list["ReadOrgUnitAncestorNamesOrgUnitsObjectsValidities"]
 
 
-class ReadOrgUnitAncestorNamesOrgUnitsObjectsCurrent(BaseModel):
+class ReadOrgUnitAncestorNamesOrgUnitsObjectsValidities(BaseModel):
+    validity: "ReadOrgUnitAncestorNamesOrgUnitsObjectsValiditiesValidity"
     name: str
-    ancestors: list["ReadOrgUnitAncestorNamesOrgUnitsObjectsCurrentAncestors"]
+    ancestors: list["ReadOrgUnitAncestorNamesOrgUnitsObjectsValiditiesAncestors"]
 
 
-class ReadOrgUnitAncestorNamesOrgUnitsObjectsCurrentAncestors(BaseModel):
+class ReadOrgUnitAncestorNamesOrgUnitsObjectsValiditiesValidity(BaseModel):
+    from_: datetime = Field(alias="from")
+    to: datetime | None
+
+
+class ReadOrgUnitAncestorNamesOrgUnitsObjectsValiditiesAncestors(BaseModel):
     name: str
 
 
 ReadOrgUnitAncestorNames.update_forward_refs()
 ReadOrgUnitAncestorNamesOrgUnits.update_forward_refs()
 ReadOrgUnitAncestorNamesOrgUnitsObjects.update_forward_refs()
-ReadOrgUnitAncestorNamesOrgUnitsObjectsCurrent.update_forward_refs()
-ReadOrgUnitAncestorNamesOrgUnitsObjectsCurrentAncestors.update_forward_refs()
+ReadOrgUnitAncestorNamesOrgUnitsObjectsValidities.update_forward_refs()
+ReadOrgUnitAncestorNamesOrgUnitsObjectsValiditiesValidity.update_forward_refs()
+ReadOrgUnitAncestorNamesOrgUnitsObjectsValiditiesAncestors.update_forward_refs()

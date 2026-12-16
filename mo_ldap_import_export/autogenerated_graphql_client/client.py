@@ -1492,9 +1492,13 @@ class GraphQLClient(AsyncBaseClient):
     ) -> ReadOrgUnitAncestorNamesOrgUnits:
         query = gql("""
             query read_org_unit_ancestor_names($uuid: UUID!) {
-              org_units(filter: {uuids: [$uuid]}) {
+              org_units(filter: {uuids: [$uuid], from_date: null, to_date: null}) {
                 objects {
-                  current {
+                  validities {
+                    validity {
+                      from
+                      to
+                    }
                     name
                     ancestors {
                       name
